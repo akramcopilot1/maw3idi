@@ -16,6 +16,8 @@ const fr = {
   next: "Suivant",
   secretary: "Secrétariat",
   overtime: "Dépasse la moyenne",
+  prescription: "Ordonnance",
+  startedAt: "Début",
 };
 
 const ar: typeof fr = {
@@ -36,6 +38,8 @@ const ar: typeof fr = {
   next: "التالي",
   secretary: "السكرتارية",
   overtime: "تجاوز المتوسط",
+  prescription: "وصفة طبية",
+  startedAt: "البداية",
 };
 
 export type DoctorDict = typeof fr;

@@ -10,6 +10,7 @@ import {
   CheckCheck,
   ArrowRight,
   ClipboardList,
+  FileText,
 } from "lucide-react";
 import { supabaseAdmin } from "@/lib/supabase-server";
 import { getPrefs, dictionaries, locales } from "@/lib/i18n";
@@ -17,6 +18,7 @@ import { doctorDict } from "@/lib/i18n-doctor";
 import { computeQueueInfo, type QueueItem } from "@/lib/queue";
 import Toggles from "../secretary/toggles";
 import AutoRefresh from "../p/[token]/auto-refresh";
+import ConsultTimer from "./consult-timer";
 import { finishAndCallNext } from "./actions";
 
 type Row = {
@@ -103,10 +105,6 @@ async function Dashboard() {
     }));
 
   const now = Date.now();
-  const elapsed = current?.started_at
-    ? Math.max(0, Math.round((now - new Date(current.started_at).getTime()) / 60000))
-    : 0;
-  const overtime = current !== null && elapsed > avg;
 
   const buttonLabel = current
     ? waiting.length > 0
@@ -235,16 +233,18 @@ async function Dashboard() {
                       <p className="text-3xl font-bold leading-tight">
                         {current.patients.full_name}
                       </p>
-                      <p className="mt-1 flex items-center gap-2 text-teal-50">
-                        <Timer size={16} />
-                        {d.since} {elapsed} {d.min}
-                        {current.started_at &&
-                          ` (${timeFmt.format(new Date(current.started_at))})`}
-                      </p>
-                      {overtime && (
-                        <span className="mt-2 inline-block rounded-full bg-amber-300/90 px-3 py-0.5 text-xs font-semibold text-amber-900">
-                          {d.overtime}
-                        </span>
+                      {current.started_at && (
+                        <>
+                          <ConsultTimer
+                            startedAt={current.started_at}
+                            avgMinutes={avg}
+                            overtimeLabel={d.overtime}
+                          />
+                          <p className="mt-1 text-sm text-teal-100">
+                            {d.startedAt}{" "}
+                            {timeFmt.format(new Date(current.started_at))}
+                          </p>
+                        </>
                       )}
                     </div>
                   </div>
@@ -254,7 +254,16 @@ async function Dashboard() {
                   </p>
                 )}
 
-                <form action={finishAndCallNext} className="mt-8">
+                {current && (
+                  <Link
+                    href={`/doctor/ordonnance/${current.id}`}
+                    className="mt-6 inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white/10 px-4 py-2.5 font-semibold text-white backdrop-blur transition hover:bg-white/20"
+                  >
+                    <FileText size={18} />+ {d.prescription}
+                  </Link>
+                )}
+
+                <form action={finishAndCallNext} className="mt-4">
                   <button
                     disabled={buttonDisabled}
                     className="inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-white px-6 py-4 text-lg font-bold text-emerald-700 shadow-lg transition hover:bg-teal-50 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
