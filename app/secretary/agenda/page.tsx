@@ -215,7 +215,7 @@ async function Content({ searchParams }: { searchParams: Promise<SP> }) {
                 themeLabel={theme === "dark" ? base.lightMode : base.darkMode}
               />
               <span className="rounded-full bg-slate-900 px-3 py-1.5 text-sm font-bold tracking-wide text-white dark:bg-white dark:text-slate-900">
-                MAWIDI
+                MAW3IDI
               </span>
             </div>
           </div>

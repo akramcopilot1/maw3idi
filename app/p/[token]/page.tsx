@@ -78,7 +78,7 @@ async function PatientContent({
       <AutoRefresh />
 
       <header>
-        <p className="text-sm text-gray-500">MAWIDI</p>
+        <p className="text-sm text-gray-500">MAW3IDI</p>
         <h1 className="text-2xl font-bold">Bonjour {firstName} 👋</h1>
         <p className="text-gray-600">{appt.doctors.full_name}</p>
       </header>
@@ -137,7 +137,7 @@ async function PatientContent({
       )}
 
       <p className="mt-auto text-center text-xs text-gray-400">
-        Mise à jour automatique • MAWIDI
+        Mise à jour automatique • MAW3IDI
       </p>
     </main>
   );

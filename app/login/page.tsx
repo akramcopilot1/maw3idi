@@ -36,7 +36,7 @@ export default function LoginPage() {
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white shadow-lg shadow-teal-500/30">
             <Stethoscope size={28} />
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">MAWIDI</h1>
+          <h1 className="text-2xl font-bold text-slate-900">MAW3IDI</h1>
           <p className="text-sm text-slate-500">Connexion à votre espace</p>
         </div>
 
