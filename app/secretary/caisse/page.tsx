@@ -1,3 +1,4 @@
+import DownloadReportButton from "./download-report-button";
 import { Suspense, type ReactNode } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
@@ -341,6 +342,9 @@ async function Dashboard() {
               </Line>
             ))}
           </section>
+          <DownloadReportButton
+  label={lang === "ar" ? "تحميل PDF" : "Télécharger PDF"}
+/>
         </main>
       </div>
     </div>
